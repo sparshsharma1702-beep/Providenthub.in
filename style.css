@@ -1,0 +1,305 @@
+/* =====================================
+   MULTI-COLOR DARK THEME (GD-INSPIRED)
+===================================== */
+
+:root {
+  /* Base darks */
+  --bg-black: #0B0D14;
+  --bg-dark: #12152A;
+  --bg-card: #171A33;
+
+  /* Gradient colors */
+  --pink: #EC4899;
+  --purple: #8B5CF6;
+  --blue: #3B82F6;
+  --cyan: #22D3EE;
+
+  /* Text */
+  --text-main: #E5E7EB;
+  --text-soft: #9CA3AF;
+
+  /* Effects */
+  --border-soft: rgba(255,255,255,0.08);
+  --shadow-strong: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* ---------- GLOBAL ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  background: linear-gradient(180deg, var(--bg-black), var(--bg-dark));
+  color: var(--text-main);
+}
+
+/* ---------- NAVBAR ---------- */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 36px;
+  background: rgba(11,13,20,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-center a {
+  text-decoration: none;
+  color: var(--text-soft);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-center a:hover,
+.nav-center a.active {
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-right {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.btn:hover {
+  border-color: var(--purple);
+  color: var(--pink);
+}
+
+.book-btn {
+  background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+  color: #05050F;
+  border: none;
+  font-weight: 800;
+}
+
+.book-btn:hover {
+  filter: brightness(1.15);
+}
+
+/* ---------- DROPDOWN ---------- */
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.dropbtn:hover {
+  color: var(--cyan);
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 42px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  min-width: 230px;
+  box-shadow: var(--shadow-strong);
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 14px 18px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.dropdown-content a:hover {
+  background: rgba(139,92,246,0.15);
+  color: var(--cyan);
+}
+
+.show {
+  display: block;
+}
+
+/* ---------- HERO ---------- */
+.hero,
+.services-hero {
+  text-align: center;
+  padding: 110px 20px;
+  background:
+    radial-gradient(circle at top,
+      rgba(139,92,246,0.25),
+      transparent 60%);
+}
+
+.hero h1,
+.services-hero h1 {
+  font-size: 50px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p,
+.services-hero p {
+  font-size: 18px;
+  color: var(--text-soft);
+}
+
+/* ---------- PRIMARY CTA ---------- */
+.explore-btn {
+  margin-top: 26px;
+  display: inline-block;
+  padding: 16px 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+  color: #05050F;
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 0 15px 45px rgba(139,92,246,0.5);
+}
+
+.explore-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  padding: 80px 30px;
+  background: transparent;
+}
+
+/* ---------- SERVICES ---------- */
+.services-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 34px;
+}
+
+.service-card {
+  width: 320px;
+  padding: 30px;
+  background: linear-gradient(180deg, var(--bg-card), #0E1024);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  box-shadow: var(--shadow-strong);
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  border-image: linear-gradient(
+    135deg,
+    var(--pink),
+    var(--purple),
+    var(--blue)
+  ) 1;
+}
+
+.service-card h3 {
+  color: white;
+  margin-bottom: 6px;
+}
+
+.short-text {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+/* expandable info */
+.service-info {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.45s ease;
+}
+
+.service-card.active .service-info {
+  max-height: 320px;
+  opacity: 1;
+  margin-top: 18px;
+}
+
+/* ---------- FLOATING OFFERS ---------- */
+.offers-btn {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+  color: #05050F;
+  padding: 14px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 0 18px 50px rgba(139,92,246,0.55);
+  z-index: 200;
+}
+
+.offers-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  text-align: center;
+  padding: 36px;
+  background: #05050F;
+  color: var(--text-soft);
+  border-top: 1px solid var(--border-soft);
+}
+
+.social-btn img {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .top-nav {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+}

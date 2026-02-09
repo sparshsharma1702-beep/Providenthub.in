@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Provident Hub</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ================= CUSTOMER CARE DROPDOWN ================= */
+.care-toggle-btn {
+  position: fixed;
+  right: 26px;
+  bottom: 100px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 900;
+  background: linear-gradient(135deg,#EC4899,#8B5CF6,#3B82F6);
+  color: #05050F;
+  box-shadow: 0 18px 50px rgba(139,92,246,.55);
+  z-index: 350;
+}
+
+.care-box {
+  position: fixed;
+  right: 26px;
+  bottom: 160px;
+  width: 300px;
+  background: linear-gradient(180deg,#14172E,#0C0F25);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 26px;
+  padding: 26px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7);
+  z-index: 360;
+  display: none;
+}
+
+.care-box.active {
+  display: block;
+}
+
+.care-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.care-header h3 {
+  margin: 0;
+  font-size: 20px;
+  background: linear-gradient(90deg,#EC4899,#8B5CF6,#3B82F6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.care-close {
+  cursor: pointer;
+  font-size: 20px;
+  color: #9CA3AF;
+}
+
+.care-box p {
+  font-size: 13px;
+  color: #9CA3AF;
+  margin: 12px 0 16px;
+}
+
+.care-input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: #05050F;
+  color: #E5E7EB;
+  outline: none;
+}
+
+.care-input:focus {
+  border-color: transparent;
+  background:
+    linear-gradient(#05050F,#05050F) padding-box,
+    linear-gradient(135deg,#EC4899,#8B5CF6,#3B82F6) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 0 0 4px rgba(139,92,246,.25);
+}
+
+.care-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(135deg,#EC4899,#8B5CF6,#3B82F6);
+  color: #05050F;
+}
+
+@media (max-width:768px){
+  .care-box {
+    width: 90%;
+    right: 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a href="leads.html" class="offers-btn">Get Offers</a>
+
+<header>
+<nav class="top-nav">
+  <div class="nav-left"><span class="brand">Provident Hub</span></div>
+
+  <div class="nav-center">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <div class="dropdown">
+      <button class="dropbtn">Services ⌄</button>
+      <div class="dropdown-content">
+        <a href="services.html">Hotels & Villas</a>
+        <a href="services.html">Cabs & Rentals</a>
+        <a href="services.html">Tours & Travel</a>
+        <a href="services.html">Events & Photography</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-right">
+    <a href="leads.html" class="btn nav-btn">Get Offers</a>
+    <a href="leads.html" class="btn nav-btn book-btn">Book Now</a>
+  </div>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Provident Hub</h1>
+<p>Your All-In-One Travel & Local Services Partner in Uttarakhand</p>
+<a href="services.html" class="explore-btn">Explore Services</a>
+</section>
+
+<section class="section">
+<h2>What We Offer</h2>
+<div class="services-container">
+
+  <div class="service-card" onclick="toggleInfo(this)">
+    <h3>Hotels, Villas & Real Estate</h3>
+    <p class="short-text">Premium properties across Uttarakhand</p>
+    <div class="service-info">
+      <p>Hotels, villas, homestays & AirBnBs.</p>
+    </div>
+  </div>
+
+  <div class="service-card" onclick="toggleInfo(this)">
+    <h3>Cabs & Rentals</h3>
+    <p class="short-text">All-India transport services</p>
+    <div class="service-info">
+      <p>Taxi, Innova, Traveller & Bus services.</p>
+    </div>
+  </div>
+
+  <div class="service-card" onclick="toggleInfo(this)">
+    <h3>Events & Photography</h3>
+    <p class="short-text">Professional shoots & events</p>
+    <div class="service-info">
+      <p>Photography, videography & drone filming.</p>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- CUSTOMER CARE BUTTON -->
+<button class="care-toggle-btn" onclick="toggleCare()">📞 Customer Care</button>
+
+<!-- CUSTOMER CARE DROPDOWN -->
+<div class="care-box" id="careBox">
+  <div class="care-header">
+    <h3>Customer Care</h3>
+    <span class="care-close" onclick="toggleCare()">✕</span>
+  </div>
+
+  <p>Request a callback from our team</p>
+
+  <form id="careForm">
+    <input class="care-input" id="careName" placeholder="Your Name" required>
+    <input class="care-input" id="carePhone" placeholder="Phone Number" required>
+    <input class="care-input" id="careState" placeholder="State" required>
+    <button class="care-btn">Request Call</button>
+  </form>
+</div>
+
+<footer class="footer">
+<p>© 2026 Provident Hub</p>
+</footer>
+
+<script src="main.js"></script>
+
+<script>
+function toggleCare(){
+  document.getElementById("careBox").classList.toggle("active");
+}
+
+document.getElementById("careForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const msg =
+`Hello Provident Hub,%0A
+Name: ${careName.value}%0A
+Phone: ${carePhone.value}%0A
+State: ${careState.value}%0A
+Please arrange a callback.`;
+
+  window.open("https://wa.me/919068142293?text="+msg,"_blank");
+  this.reset();
+  toggleCare();
+});
+</script>
+
+</body>
+</html>
